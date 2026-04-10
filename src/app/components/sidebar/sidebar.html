@@ -1,0 +1,110 @@
+<div class="sidebar">
+  <div class="sidebar__header">
+    <span class="section-title">Structure</span>
+    <button class="btn-icon" (click)="lp.addLevel()" title="Add Level">＋</button>
+  </div>
+
+  <div class="sidebar__empty" *ngIf="!lp.path().levels.length">
+    <p>No levels yet. Click ＋ to add one.</p>
+  </div>
+
+  <div class="tree">
+    <div *ngFor="let level of lp.path().levels; let li = index" class="tree__level">
+      <div
+        class="tree__row tree__row--level"
+        [class.selected]="isSelected({ levelIndex: li, sectionIndex: null })"
+        (click)="selectLevel(li)"
+      >
+        <span class="tree__toggle">▸</span>
+        <span class="tree__icon">📚</span>
+        <span class="tree__label">{{ level.title || 'Level ' + level.ref }}</span>
+        <span class="tree__ref">{{ level.ref }}</span>
+        <div class="tree__actions">
+          <button
+            class="btn-icon"
+            (click)="$event.stopPropagation(); lp.addSection(li)"
+            title="Add Section"
+          >
+            ＋
+          </button>
+          <button
+            class="btn-icon"
+            (click)="$event.stopPropagation(); lp.deleteLevel(li)"
+            title="Delete"
+          >
+            🗑
+          </button>
+        </div>
+      </div>
+
+      <div *ngFor="let sec of level.sections; let si = index" class="tree__section">
+        <div
+          class="tree__row tree__row--section"
+          [class.selected]="isSelected({ levelIndex: li, sectionIndex: si, lessonIndex: null })"
+          (click)="selectSection(li, si)"
+        >
+          <span class="tree__toggle">▸</span>
+          <span class="tree__icon">📖</span>
+          <span class="tree__label">{{ sec.title || 'Section ' + sec.ref }}</span>
+          <span class="tree__ref">{{ sec.ref }}</span>
+          <div class="tree__actions">
+            <button
+              class="btn-icon"
+              (click)="$event.stopPropagation(); lp.addLesson(li, si)"
+              title="Add Lesson"
+            >
+              ＋
+            </button>
+            <button
+              class="btn-icon"
+              (click)="$event.stopPropagation(); lp.deleteSection(li, si)"
+              title="Delete"
+            >
+              🗑
+            </button>
+          </div>
+        </div>
+
+        <div *ngFor="let lesson of sec.lessons; let lsi = index" class="tree__lesson">
+          <div
+            class="tree__row tree__row--lesson"
+            [class.selected]="
+              isSelected({
+                levelIndex: li,
+                sectionIndex: si,
+                lessonIndex: lsi,
+                activityIndex: null,
+              })
+            "
+            (click)="selectLesson(li, si, lsi)"
+          >
+            <span class="tree__icon">📝</span>
+            <span class="tree__label">{{ lesson.title || 'Lesson ' + lesson.ref }}</span>
+            <span class="tree__ref">{{ lesson.ref }}</span>
+            <div class="tree__actions">
+              <button
+                class="btn-icon"
+                (click)="$event.stopPropagation(); lp.deleteLesson(li, si, lsi)"
+                title="Delete"
+              >
+                🗑
+              </button>
+            </div>
+          </div>
+
+          <div
+            *ngFor="let act of lesson.activities; let ai = index"
+            class="tree__activity"
+            [class.selected]="
+              isSelected({ levelIndex: li, sectionIndex: si, lessonIndex: lsi, activityIndex: ai })
+            "
+            (click)="selectActivity(li, si, lsi, ai)"
+          >
+            <span class="tree__act-type">{{ act.type | slice: 0 : 12 }}</span>
+            <span class="tree__ref">{{ act.ref }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

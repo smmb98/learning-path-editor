@@ -1,0 +1,42 @@
+<header class="toolbar">
+  <div class="toolbar__brand">
+    <span class="toolbar__logo">🗺️</span>
+    <span class="toolbar__title">Learning Path Editor</span>
+    <span *ngIf="lp.dirty()" class="toolbar__dirty" title="Unsaved changes">●</span>
+  </div>
+  <div class="toolbar__actions">
+    <button class="btn-ghost" (click)="newPath()" title="New">＋ New</button>
+    <label
+      class="btn-secondary"
+      style="
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 14px;
+        border-radius: 4px;
+        font-size: 13px;
+      "
+    >
+      📂 Open YAML
+      <input
+        type="file"
+        accept=".yaml,.yml"
+        (change)="onFileSelected($event)"
+        style="display: none"
+      />
+    </label>
+    <button class="btn-primary" (click)="download()" [disabled]="!lp.path().levels.length">
+      💾 Save YAML
+    </button>
+    <div class="toolbar__badges">
+      <span class="badge error" *ngIf="errorCount"
+        >{{ errorCount }} error{{ errorCount > 1 ? 's' : '' }}</span
+      >
+      <span class="badge warning" *ngIf="warnCount"
+        >{{ warnCount }} warning{{ warnCount > 1 ? 's' : '' }}</span
+      >
+      <span class="badge info" *ngIf="!errorCount && !warnCount">✓ Valid</span>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,34 @@
+<div class="editor" *ngIf="lesson">
+  <div class="editor__header">
+    <span class="editor__badge">Lesson {{lesson.ref}}</span>
+    <h2 class="editor__title">{{lesson.title}}</h2>
+  </div>
+  <div class="field"><label>Ref</label><input [value]="lesson.ref" (change)="update('ref',$any($event.target).value)"></div>
+  <div class="field"><label>Title</label><input [value]="lesson.title" (change)="update('title',$any($event.target).value)"></div>
+  <div class="field"><label>Description</label><textarea rows="2" [value]="lesson.description" (change)="update('description',$any($event.target).value)"></textarea></div>
+
+  <div class="activities-header">
+    <span class="section-title">Activities ({{lesson.activities.length || 0}})</span>
+    <div class="add-activity">
+      <select #typeSelect>
+        <option *ngFor="let t of activityTypes" [value]="t">{{t}}</option>
+      </select>
+      <button class="btn-primary" (click)="addActivity(typeSelect.value)">＋ Add</button>
+    </div>
+  </div>
+
+  <div class="activity-list">
+    <div *ngFor="let act of lesson.activities; let ai = index" class="activity-item" (click)="selectActivity(ai)">
+      <div class="activity-item__info">
+        <span class="activity-item__type">{{act.type}}</span>
+        <span class="activity-item__ref">{{act.ref}}</span>
+        <span class="activity-item__title">{{act.title}}</span>
+      </div>
+      <div class="activity-item__actions">
+        <button class="btn-icon" [disabled]="ai===0" (click)="$event.stopPropagation(); moveActivity(ai,ai-1)" title="Move up">↑</button>
+        <button class="btn-icon" [disabled]="ai===lesson.activities.length-1" (click)="$event.stopPropagation(); moveActivity(ai,ai+1)" title="Move down">↓</button>
+        <button class="btn-icon" (click)="$event.stopPropagation(); deleteActivity(ai)" title="Delete">🗑</button>
+      </div>
+    </div>
+  </div>
+</div>

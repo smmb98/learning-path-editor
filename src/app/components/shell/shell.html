@@ -1,0 +1,47 @@
+<app-toolbar (panelChange)="activePanel = $event"></app-toolbar>
+<div class="shell">
+  <app-sidebar class="shell__sidebar"></app-sidebar>
+  <main class="shell__main">
+    <div class="panel-tabs">
+      <button [class.active]="activePanel==='editor'" (click)="activePanel='editor'">Editor</button>
+      <button [class.active]="activePanel==='yaml'" (click)="activePanel='yaml'">YAML Preview</button>
+      <button [class.active]="activePanel==='validation'" (click)="activePanel='validation'">
+        Validation
+        <span *ngIf="errorCount" class="badge error">{{errorCount}}</span>
+        <span *ngIf="!errorCount && warnCount" class="badge warning">{{warnCount}}</span>
+      </button>
+    </div>
+    <div class="panel-body">
+      <ng-container *ngIf="activePanel==='editor'">
+        <div class="editor-area">
+          <ng-container *ngIf="lp.selectedActivity(); else noActivity">
+            <app-activity-editor></app-activity-editor>
+          </ng-container>
+          <ng-template #noActivity>
+            <ng-container *ngIf="lp.selectedLesson(); else noLesson">
+              <app-lesson-editor></app-lesson-editor>
+            </ng-container>
+          </ng-template>
+          <ng-template #noLesson>
+            <ng-container *ngIf="lp.selectedSection(); else noSection">
+              <app-section-editor></app-section-editor>
+            </ng-container>
+          </ng-template>
+          <ng-template #noSection>
+            <ng-container *ngIf="lp.selectedLevel(); else noSelection">
+              <app-level-editor></app-level-editor>
+            </ng-container>
+          </ng-template>
+          <ng-template #noSelection>
+            <div class="empty-state">
+              <div class="empty-icon">📂</div>
+              <p>Select an item from the sidebar to edit, or load a YAML file.</p>
+            </div>
+          </ng-template>
+        </div>
+      </ng-container>
+      <app-yaml-preview *ngIf="activePanel==='yaml'"></app-yaml-preview>
+      <app-validation-panel *ngIf="activePanel==='validation'"></app-validation-panel>
+    </div>
+  </main>
+</div>

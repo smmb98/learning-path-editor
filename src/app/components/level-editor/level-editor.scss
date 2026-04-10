@@ -1,0 +1,2 @@
+.editor { &__header { display:flex; align-items:center; gap:10px; margin-bottom:20px; } &__badge { background:var(--bg4); border:1px solid var(--border); border-radius:12px; padding:2px 10px; font-size:11px; color:var(--accent); font-weight:700; } &__title { font-size:18px; font-weight:700; } }
+.chips { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }

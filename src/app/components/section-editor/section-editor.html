@@ -1,0 +1,30 @@
+<div class="editor" *ngIf="section">
+  <div class="editor__header">
+    <span class="editor__badge">Section {{ section.ref }}</span>
+    <h2 class="editor__title">{{ section.title }}</h2>
+  </div>
+  <div class="field">
+    <label>Ref</label
+    ><input [value]="section.ref" (change)="update('ref', $any($event.target).value)" />
+  </div>
+  <div class="field">
+    <label>Title</label
+    ><input [value]="section.title" (change)="update('title', $any($event.target).value)" />
+  </div>
+  <div class="field">
+    <label>Description</label
+    ><textarea
+      rows="2"
+      [value]="section.description"
+      (change)="update('description', $any($event.target).value)"
+    ></textarea>
+  </div>
+  <div class="field">
+    <label>Color</label
+    ><input [value]="section.color" (change)="update('color', $any($event.target).value)" />
+  </div>
+  <div class="field">
+    <label>Lessons ({{ section.lessons.length || 0 }})</label>
+    <button class="btn-primary" (click)="addLesson()">＋ Add Lesson</button>
+  </div>
+</div>

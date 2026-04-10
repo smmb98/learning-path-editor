@@ -1,0 +1,27 @@
+<div class="picker" *ngIf="hasAssets; else manualInput">
+  <div class="picker__input-wrap">
+    <input
+      [value]="query"
+      [placeholder]="'Search ' + label"
+      (input)="query = $any($event.target).value; onQueryChange()"
+      (blur)="onBlur()"
+      (keydown.enter)="onManualInput()"
+    >
+    <span class="picker__status" [class.ok]="exists" [class.warn]="!exists && value" title="{{exists ? 'Found' : 'Not found'}}">
+      {{exists ? '✓' : (value ? '⚠' : '')}}
+    </span>
+  </div>
+  <div class="dropdown" *ngIf="showDropdown">
+    <div class="dropdown-item" *ngFor="let p of results" (mousedown)="select(p)">
+      <span class="item-id">{{p}}</span>
+    </div>
+  </div>
+</div>
+
+<ng-template #manualInput>
+  <input
+    [value]="value"
+    [placeholder]="label"
+    (change)="query = $any($event.target).value; onManualInput()"
+  >
+</ng-template>

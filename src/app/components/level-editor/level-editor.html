@@ -1,0 +1,38 @@
+<div class="editor" *ngIf="level">
+  <div class="editor__header">
+    <span class="editor__badge">Level {{level.ref}}</span>
+    <h2 class="editor__title">{{level.title}}</h2>
+  </div>
+
+  <div class="field">
+    <label>Ref</label>
+    <input [value]="level.ref" (change)="update('ref', $any($event.target).value)">
+  </div>
+  <div class="field">
+    <label>Title</label>
+    <input [value]="level.title" (change)="update('title', $any($event.target).value)">
+  </div>
+  <div class="field">
+    <label>Description</label>
+    <textarea rows="2" [value]="level.description" (change)="update('description', $any($event.target).value)"></textarea>
+  </div>
+  <div class="field">
+    <label>Color (hex 0xFFRRGGBB)</label>
+    <input [value]="level.color" (change)="update('color', $any($event.target).value)">
+  </div>
+
+  <div class="field">
+    <label>Characters (Dictionary IDs)</label>
+    <div class="chips">
+      <span class="chip" *ngFor="let c of level.characters; let i = index">
+        {{c}}<button (click)="removeCharacter(i)">×</button>
+      </span>
+      <button class="btn-secondary" style="font-size:12px;padding:3px 10px" (click)="addCharacter()">＋ Add</button>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>Sections ({{level.sections.length || 0}})</label>
+    <button class="btn-primary" (click)="lp.addSection(li)">＋ Add Section</button>
+  </div>
+</div>

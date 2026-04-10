@@ -1,0 +1,10 @@
+.picker {
+  position: relative;
+  &__input-wrap { position: relative; display: flex; align-items: center; }
+  input { padding-right: 28px; }
+  &__status {
+    position: absolute; right: 8px; font-size: 13px; pointer-events: none;
+    &.ok { color: var(--accent2); }
+    &.warn { color: var(--warn); }
+  }
+}

@@ -1,0 +1,43 @@
+.act-editor {
+  &__header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+  &__type-badge {
+    background: var(--bg4); border: 1px solid var(--border); border-radius: 12px;
+    padding: 3px 10px; font-size: 11px; color: var(--accent); font-weight: 700; font-family: monospace;
+  }
+  &__ref { font-size: 12px; color: var(--text3); font-family: monospace; }
+}
+
+.divider { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
+
+.card {
+  background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 14px; margin-bottom: 12px;
+  &__title { font-size: 12px; font-weight: 700; color: var(--text2); margin-bottom: 10px; text-transform: uppercase; letter-spacing: .05em; }
+  &__title-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+}
+
+.array-list { display: flex; flex-direction: column; gap: 6px; }
+
+.array-row {
+  display: flex; align-items: center; gap: 8px;
+  app-dict-picker, app-asset-picker { flex: 1; }
+}
+
+.colour-row { align-items: center; }
+.colour-swatch { width: 24px; height: 24px; border-radius: 4px; border: 1px solid var(--border); flex-shrink: 0; }
+
+.options-list { display: flex; flex-direction: column; gap: 8px; }
+.option-row {
+  display: flex; align-items: flex-start; gap: 8px; background: var(--bg2);
+  border: 1px solid var(--border); border-radius: var(--radius); padding: 10px;
+  &__num { font-size: 11px; color: var(--text3); padding-top: 6px; min-width: 16px; }
+  &__fields { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+  &__correct { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: var(--text3); padding-top: 4px; }
+}
+
+.field--row { flex-direction: row; align-items: center; justify-content: space-between;
+  input[type=checkbox] { width: auto; }
+}
+
+.optional { color: var(--text3); font-weight: 400; }
+.tag { background: var(--bg4); border-radius: 4px; padding: 1px 6px; font-size: 11px; color: var(--accent2); }

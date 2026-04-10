@@ -1,0 +1,30 @@
+<div class="picker" *ngIf="hasDicts; else manualInput">
+  <div class="picker__input-wrap">
+    <input
+      [value]="query"
+      [placeholder]="'Search ' + label"
+      (input)="query = $any($event.target).value; onQueryChange()"
+      (blur)="onBlur()"
+      (keydown.enter)="onManualInput()"
+    >
+    <span class="picker__resolved" *ngIf="resolved" title="{{resolved.text}}">
+      {{resolved.text}}
+    </span>
+    <span class="picker__invalid" *ngIf="value && !resolved" title="Unknown ID">⚠</span>
+  </div>
+  <div class="dropdown" *ngIf="showDropdown">
+    <div class="dropdown-item" *ngFor="let e of results" (mousedown)="select(e)">
+      <span class="item-id">{{e.id}}</span>
+      <span class="item-text">{{e.text}}</span>
+      <span class="item-trans" *ngIf="e.transliteration">{{e.transliteration}}</span>
+    </div>
+  </div>
+</div>
+
+<ng-template #manualInput>
+  <input
+    [value]="value"
+    [placeholder]="label"
+    (change)="query = $any($event.target).value; onManualInput()"
+  >
+</ng-template>

@@ -1,0 +1,12 @@
+.toolbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 16px; height: 52px; background: var(--bg2); border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 50;
+
+  &__brand { display: flex; align-items: center; gap: 8px; }
+  &__logo { font-size: 20px; }
+  &__title { font-size: 15px; font-weight: 700; color: var(--text); }
+  &__dirty { color: var(--warn); font-size: 18px; line-height: 1; }
+  &__actions { display: flex; align-items: center; gap: 8px; }
+  &__badges { display: flex; gap: 6px; margin-left: 8px; }
+}

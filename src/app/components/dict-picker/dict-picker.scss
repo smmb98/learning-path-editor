@@ -1,0 +1,11 @@
+.picker {
+  position: relative;
+  &__input-wrap { position: relative; display: flex; align-items: center; }
+  input { padding-right: 60px; }
+  &__resolved {
+    position: absolute; right: 8px; font-size: 12px; color: var(--accent2);
+    max-width: 80px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    pointer-events: none;
+  }
+  &__invalid { position: absolute; right: 8px; color: var(--warn); font-size: 14px; pointer-events: none; }
+}

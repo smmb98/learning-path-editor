@@ -1,0 +1,538 @@
+<div class="act-editor" *ngIf="activity">
+
+  <!-- ── Meta ─────────────────────────────────────────────────────────── -->
+  <div class="act-editor__header">
+    <span class="act-editor__type-badge">{{activity.type}}</span>
+    <span class="act-editor__ref">{{activity.ref}}</span>
+  </div>
+
+  <div class="field">
+    <label>Ref</label>
+    <input [value]="activity.ref" (change)="updateField('ref', $any($event.target).value)">
+  </div>
+  <div class="field">
+    <label>Title</label>
+    <input [value]="activity.title" (change)="updateField('title', $any($event.target).value)">
+  </div>
+  <div class="field">
+    <label>Type</label>
+    <select [value]="activity.type" (change)="updateField('type', $any($event.target).value)">
+      <option value="TracingActivity">TracingActivity</option>
+      <option value="BubblePopperActivity">BubblePopperActivity</option>
+      <option value="ColouringActivity">ColouringActivity</option>
+      <option value="IntroductionOfLetterAndObjectActivity">IntroductionOfLetterAndObjectActivity</option>
+      <option value="DragTheLetterToTheObjectActivity">DragTheLetterToTheObjectActivity</option>
+      <option value="PickTheCorrectObjectActivity">PickTheCorrectObjectActivity</option>
+      <option value="StoryActivity">StoryActivity</option>
+      <option value="ConversationActivity">ConversationActivity</option>
+      <option value="SpotTheLetterIntroPage">SpotTheLetterIntroPage</option>
+      <option value="MazeActivity">MazeActivity</option>
+      <option value="TapTheFishActivity">TapTheFishActivity</option>
+      <option value="MatchTheColumnActivity">MatchTheColumnActivity</option>
+      <option value="CompleteTheSentenceActivity">CompleteTheSentenceActivity</option>
+      <option value="ListenAndCompleteTheWordActivity">ListenAndCompleteTheWordActivity</option>
+      <option value="SpotTheLetterInTheSentenceActivity">SpotTheLetterInTheSentenceActivity</option>
+      <option value="WordJoinActivity">WordJoinActivity</option>
+      <option value="CatchTheObjectActivity">CatchTheObjectActivity</option>
+    </select>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ── TracingActivity ───────────────────────────────────────────────── -->
+  <ng-container *ngIf="activity.type === ActivityType.Tracing">
+    <p class="section-title">Tracing Config</p>
+    <div class="field">
+      <label>SVG Path</label>
+      <app-asset-picker type="image" label="SVG Path"
+        [value]="cfg['svgPath']"
+        (valueChange)="updateConfig('svgPath', $event)">
+      </app-asset-picker>
+    </div>
+    <div class="field">
+      <label>Required Audio</label>
+      <app-dict-picker label="Required Audio"
+        [value]="cfg['requiredAudio']"
+        (valueChange)="updateConfig('requiredAudio', $event)">
+      </app-dict-picker>
+    </div>
+    <div class="field">
+      <label>Required Audio 2 <span class="optional">(optional)</span></label>
+      <app-dict-picker [value]="cfg['requiredAudio2'] || ''"
+        (valueChange)="updateConfig('requiredAudio2', $event)">
+      </app-dict-picker>
+    </div>
+    <div class="field">
+      <label>Required Audio 3 <span class="optional">(optional)</span></label>
+      <app-dict-picker [value]="cfg['requiredAudio3'] || ''"
+        (valueChange)="updateConfig('requiredAudio3', $event)">
+      </app-dict-picker>
+    </div>
+    <div class="field field--row">
+      <label>Play Instruction Sound</label>
+      <input type="checkbox" [checked]="cfg['playInstructionSound'] !== false"
+        (change)="updateConfig('playInstructionSound', $any($event.target).checked)">
+    </div>
+    <div class="field field--row">
+      <label>Play Instruction Sound (Shape)</label>
+      <input type="checkbox" [checked]="cfg['playInstructionSoundShape'] === true"
+        (change)="updateConfig('playInstructionSoundShape', $any($event.target).checked)">
+    </div>
+  </ng-container>
+
+  <!-- ── BubblePopperActivity ──────────────────────────────────────────── -->
+  <ng-container *ngIf="activity.type === ActivityType.BubblePopper">
+    <p class="section-title">Bubble Popper Config</p>
+    <div class="field">
+      <label>Required Letter</label>
+      <app-dict-picker [value]="cfg['requiredLetter']"
+        (valueChange)="updateConfig('requiredLetter', $event)">
+      </app-dict-picker>
+    </div>
+    <div class="field">
+      <label>Required Letter Audio</label>
+      <app-dict-picker [value]="cfg['requiredLetterAudio']"
+        (valueChange)="updateConfig('requiredLetterAudio', $event)">
+      </app-dict-picker>
+    </div>
+    <div class="field">
+      <label>Correct Taps</label>
+      <input type="number" [value]="cfg['correctTaps']"
+        (change)="updateConfig('correctTaps', +$any($event.target).value)">
+    </div>
+    <div class="field">
+      <label>Bubble Letters</label>
+      <div class="array-list">
+        <div *ngFor="let item of cfg['bubbleLetters'] || []; let i = index" class="array-row">
+          <app-dict-picker [value]="item"
+            (valueChange)="updateArrayItem('bubbleLetters', i, $event)">
+          </app-dict-picker>
+          <button class="btn-icon" (click)="removeFromArray('bubbleLetters', i)">🗑</button>
+        </div>
+        <button class="btn-secondary" (click)="addToArray('bubbleLetters', '')">＋ Add Letter</button>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- ── ColouringActivity ─────────────────────────────────────────────── -->
+  <ng-container *ngIf="activity.type === ActivityType.Colouring">
+    <p class="section-title">Colouring Config</p>
+    <div class="field">
+      <label>Image Path</label>
+      <app-asset-picker type="image" [value]="cfg['imagePath']"
+        (valueChange)="updateConfig('imagePath', $event)">
+      </app-asset-picker>
+    </div>
+    <div class="field">
+      <label>Object ID</label>
+      <app-dict-picker [value]="cfg['objectId']"
+        (valueChange)="updateConfig('objectId', $event)">
+      </app-dict-picker>
+    </div>
+    <div class="field">
+      <label>Completion Threshold (%)</label>
+      <input type="number" [value]="cfg['completionThreshold']"
+        (change)="updateConfig('completionThreshold', +$any($event.target).value)">
+    </div>
+    <div class="field">
+      <label>Colours (hex e.g. #FF0000)</label>
+      <div class="array-list">
+        <div *ngFor="let col of cfg['colours'] || []; let i = index" class="array-row colour-row">
+          <span class="colour-swatch" [style.background]="col"></span>
+          <input [value]="col" (change)="updateArrayItem('colours', i, $any($event.target).value)"
+            placeholder="#RRGGBB" style="width:120px">
+          <button class="btn-icon" (click)="removeFromArray('colours', i)">🗑</button>
+        </div>
+        <button class="btn-secondary" (click)="addToArray('colours', '#000000')">＋ Add Colour</button>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- ── IntroductionOfLetterAndObjectActivity ────────────────────────── -->
+  <ng-container *ngIf="activity.type === ActivityType.Introduction">
+    <p class="section-title">Introduction Config</p>
+    <div class="field"><label>Image Path</label>
+      <app-asset-picker type="image" [value]="cfg['imagePath']" (valueChange)="updateConfig('imagePath',$event)"></app-asset-picker>
+    </div>
+    <div class="field"><label>Image Audio</label>
+      <app-asset-picker type="audio" [value]="cfg['imageAudio']" (valueChange)="updateConfig('imageAudio',$event)"></app-asset-picker>
+    </div>
+    <div class="field"><label>Letter</label>
+      <app-dict-picker [value]="cfg['letter']" (valueChange)="updateConfig('letter',$event)"></app-dict-picker>
+    </div>
+    <div class="field"><label>Letter Audio</label>
+      <app-dict-picker [value]="cfg['letterAudio']" (valueChange)="updateConfig('letterAudio',$event)"></app-dict-picker>
+    </div>
+    <div class="field field--row"><label>Half Shape of Urdu</label>
+      <input type="checkbox" [checked]="cfg['halfShapOfUrdu']===true" (change)="updateConfig('halfShapOfUrdu',$any($event.target).checked)">
+    </div>
+  </ng-container>
+
+  <!-- ── DragTheLetterToTheObjectActivity ─────────────────────────────── -->
+  <ng-container *ngIf="activity.type === ActivityType.DragLetter">
+    <p class="section-title">Drag Letter Config</p>
+    <div class="field"><label>Image Path</label>
+      <app-asset-picker type="image" [value]="cfg['imagePath']" (valueChange)="updateConfig('imagePath',$event)"></app-asset-picker>
+    </div>
+    <div class="field"><label>Image Audio</label>
+      <app-asset-picker type="audio" [value]="cfg['imageAudio']" (valueChange)="updateConfig('imageAudio',$event)"></app-asset-picker>
+    </div>
+    <div class="field"><label>Letter</label>
+      <app-dict-picker [value]="cfg['letter']" (valueChange)="updateConfig('letter',$event)"></app-dict-picker>
+    </div>
+    <div class="field"><label>Letter Audio</label>
+      <app-dict-picker [value]="cfg['letterAudio']" (valueChange)="updateConfig('letterAudio',$event)"></app-dict-picker>
+    </div>
+    <div class="field"><label>Count</label>
+      <input type="number" [value]="cfg['count']" (change)="updateConfig('count',+$any($event.target).value)">
+    </div>
+  </ng-container>
+
+  <!-- ── PickTheCorrectObjectActivity ─────────────────────────────────── -->
+  <ng-container *ngIf="activity.type === ActivityType.PickCorrectObject">
+    <p class="section-title">Pick The Correct Object Config</p>
+
+    <div class="card">
+      <p class="card__title">Question</p>
+      <div class="field"><label>Type</label>
+        <select [value]="cfg['question']?.type" (change)="updateConfigNested(['question','type'],$any($event.target).value)">
+          <option value="image">image</option>
+          <option value="letter">letter</option>
+          <option value="audio">audio</option>
+        </select>
+      </div>
+      <div class="field" *ngIf="cfg['question']?.type==='image'"><label>Content (image path)</label>
+        <app-asset-picker type="image" [value]="cfg['question']?.content||''" (valueChange)="updateConfigNested(['question','content'],$event)"></app-asset-picker>
+      </div>
+      <div class="field" *ngIf="cfg['question']?.type==='letter'"><label>Content (dict ID)</label>
+        <app-dict-picker [value]="cfg['question']?.content||''" (valueChange)="updateConfigNested(['question','content'],$event)"></app-dict-picker>
+      </div>
+      <div class="field"><label>Audio</label>
+        <app-dict-picker [value]="cfg['question']?.audio||''" (valueChange)="updateConfigNested(['question','audio'],$event)"></app-dict-picker>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="card__title">Options</p>
+      <div class="field"><label>Options Type</label>
+        <select [value]="cfg['options']?.type" (change)="updateConfigNested(['options','type'],$any($event.target).value)">
+          <option value="letter">letter</option>
+          <option value="image">image</option>
+        </select>
+      </div>
+      <div class="options-list">
+        <div *ngFor="let item of cfg['options']?.items||[]; let i=index" class="option-row">
+          <span class="option-row__num">{{i+1}}</span>
+          <div class="option-row__fields">
+            <div class="field" *ngIf="cfg['options']?.type==='image'">
+              <app-asset-picker type="image" [value]="item.content" (valueChange)="updateArrayItem('options.items',i,{...item,content:$event})"></app-asset-picker>
+            </div>
+            <div class="field" *ngIf="cfg['options']?.type==='letter'">
+              <app-dict-picker [value]="item.content" (valueChange)="updateArrayItem('options.items',i,{...item,content:$event})"></app-dict-picker>
+            </div>
+            <div class="field"><label>Audio</label>
+              <app-dict-picker [value]="item.audio" (valueChange)="updateArrayItem('options.items',i,{...item,audio:$event})"></app-dict-picker>
+            </div>
+          </div>
+          <div class="option-row__correct">
+            <label>Correct</label>
+            <input type="checkbox" [checked]="item.isCorrect" (change)="updateArrayItem('options.items',i,{...item,isCorrect:$any($event.target).checked})">
+          </div>
+          <button class="btn-icon" (click)="removeFromArray('options.items',i)">🗑</button>
+        </div>
+        <button class="btn-secondary" (click)="addToArray('options.items',{content:'',isCorrect:false,audio:''})">＋ Add Option</button>
+      </div>
+    </div>
+
+    <div class="field"><label>Instruction Audio</label>
+      <app-asset-picker type="audio" [value]="cfg['instructionAudio']||''" (valueChange)="updateConfig('instructionAudio',$event)"></app-asset-picker>
+    </div>
+  </ng-container>
+
+  <!-- ── StoryActivity / ConversationActivity / SpotTheLetterIntroPage ──────── -->
+  <ng-container *ngIf="activity.type===ActivityType.Story || activity.type===ActivityType.Conversation || activity.type===ActivityType.SpotLetterIntro">
+    <p class="section-title">Pages Config</p>
+    <div *ngFor="let page of cfg['pages']||[]; let pi=index" class="card">
+      <div class="card__title-row">
+        <p class="card__title">Page {{pi+1}} — <span class="tag">{{page.pageType}}</span></p>
+        <button class="btn-icon" (click)="removeFromArray('pages',pi)">🗑</button>
+      </div>
+
+      <div class="field"><label>Page Type</label>
+        <select [value]="page.pageType" (change)="updateArrayItem('pages',pi,{...page,pageType:$any($event.target).value})">
+          <option value="intro">intro</option>
+          <option value="interactive">interactive</option>
+        </select>
+      </div>
+      <div class="field"><label>Image</label>
+        <app-asset-picker type="image" [value]="page.image||''" (valueChange)="updateArrayItem('pages',pi,{...page,image:$event})"></app-asset-picker>
+      </div>
+      <div class="field" *ngIf="page.pageType==='interactive'"><label>Sentence Sound</label>
+        <app-dict-picker [value]="page.sentenceSound||''" (valueChange)="updateArrayItem('pages',pi,{...page,sentenceSound:$event})"></app-dict-picker>
+      </div>
+      <div class="field" *ngIf="activity.type===ActivityType.Conversation"><label>Conversation Person Image</label>
+        <app-asset-picker type="image" [value]="page.conversationPersonImage||''" (valueChange)="updateArrayItem('pages',pi,{...page,conversationPersonImage:$event})"></app-asset-picker>
+      </div>
+      <div class="field" *ngIf="activity.type===ActivityType.SpotLetterIntro && page.pageType==='intro'">
+        <label>Spot Letter Intro Sound</label>
+        <app-dict-picker [value]="page.spotTheLetterIntroSentenceSound||''" (valueChange)="updateArrayItem('pages',pi,{...page,spotTheLetterIntroSentenceSound:$event})"></app-dict-picker>
+      </div>
+
+      <div class="field">
+        <label>Words</label>
+        <div class="array-list">
+          <div *ngFor="let w of page.words||[]; let wi=index" class="array-row">
+            <app-dict-picker [value]="w" (valueChange)="updateArrayItem('pages',pi,{...page,words:replaceInArr(page.words,wi,$event)})"></app-dict-picker>
+            <button class="btn-icon" (click)="updateArrayItem('pages',pi,{...page,words:removeFromArr(page.words,wi)})">🗑</button>
+          </div>
+          <button class="btn-secondary" (click)="updateArrayItem('pages',pi,{...page,words:[...(page.words||[]),'']})">+ Add Word</button>
+        </div>
+      </div>
+    </div>
+    <button class="btn-primary" (click)="addToArray('pages',{words:[],image:'',pageType:'interactive'})">+ Add Page</button>
+  </ng-container>
+
+  <!-- ── MazeActivity ─────────────────────────────────────────────────────────────── -->
+  <ng-container *ngIf="activity.type===ActivityType.Maze">
+    <p class="section-title">Maze Config</p>
+    <div class="field"><label>Target Letter</label>
+      <app-dict-picker [value]="cfg['targetLetter']" (valueChange)="updateConfig('targetLetter',$event)"></app-dict-picker>
+    </div>
+    <div class="field"><label>Activity Type</label>
+      <select [value]="cfg['activityType']" (change)="updateConfig('activityType',$any($event.target).value)">
+        <option value="RTL">RTL</option><option value="LTR">LTR</option>
+      </select>
+    </div>
+    <div class="field"><label>Maze Size</label>
+      <input type="number" [value]="cfg['mazeSize']||3" (change)="updateConfig('mazeSize',+$any($event.target).value)">
+    </div>
+    <div class="field">
+      <label>Letters</label>
+      <div class="array-list">
+        <div *ngFor="let l of cfg['letters']||[]; let i=index" class="array-row">
+          <app-dict-picker [value]="l.text" (valueChange)="updateArrayItem('letters',i,{...l,text:$event})"></app-dict-picker>
+          <app-dict-picker [value]="l.audio" (valueChange)="updateArrayItem('letters',i,{...l,audio:$event})"></app-dict-picker>
+          <button class="btn-icon" (click)="removeFromArray('letters',i)">🗑</button>
+        </div>
+        <button class="btn-secondary" (click)="addToArray('letters',{text:'',audio:''})">+ Add Letter</button>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- ── TapTheFishActivity ──────────────────────────────────────────────────────── -->
+  <ng-container *ngIf="activity.type===ActivityType.TapFish">
+    <p class="section-title">Tap The Fish Config</p>
+    <div class="field"><label>Correct Label</label>
+      <app-dict-picker [value]="cfg['correctLabel']" (valueChange)="updateConfig('correctLabel',$event)"></app-dict-picker>
+    </div>
+    <div class="field"><label>Correct Label Audio</label>
+      <app-dict-picker [value]="cfg['correctLabelAudio']" (valueChange)="updateConfig('correctLabelAudio',$event)"></app-dict-picker>
+    </div>
+    <div class="field"><label>Target Taps To Win</label>
+      <input type="number" [value]="cfg['targetTapsToWin']" (change)="updateConfig('targetTapsToWin',+$any($event.target).value)">
+    </div>
+    <div class="field"><label>Total Lanes</label>
+      <input type="number" [value]="cfg['totalLanes']" (change)="updateConfig('totalLanes',+$any($event.target).value)">
+    </div>
+    <div class="field">
+      <label>Labels</label>
+      <div class="array-list">
+        <div *ngFor="let l of cfg['labels']||[]; let i=index" class="array-row">
+          <app-dict-picker [value]="l" (valueChange)="updateArrayItem('labels',i,$event)"></app-dict-picker>
+          <button class="btn-icon" (click)="removeFromArray('labels',i)">🗑</button>
+        </div>
+        <button class="btn-secondary" (click)="addToArray('labels','')">+ Add Label</button>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- ── MatchTheColumnActivity ──────────────────────────────────────────────────── -->
+  <ng-container *ngIf="activity.type===ActivityType.MatchColumn">
+    <p class="section-title">Match The Column Config</p>
+    <div class="field"><label>Activity Type</label>
+      <select [value]="cfg['activityType']" (change)="updateConfig('activityType',$any($event.target).value)">
+        <option value="RTL">RTL</option><option value="LTR">LTR</option>
+      </select>
+    </div>
+    <div class="field"><label>Matching Type</label>
+      <select [value]="cfg['matchingType']" (change)="updateConfig('matchingType',$any($event.target).value)">
+        <option value="WordMatching">WordMatching</option>
+        <option value="LetterMatching">LetterMatching</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Items</label>
+      <div class="array-list">
+        <div *ngFor="let item of cfg['items']||[]; let i=index" class="card">
+          <div class="field"><label>Image Path</label>
+            <app-asset-picker type="image" [value]="item.imagePath" (valueChange)="updateArrayItem('items',i,{...item,imagePath:$event})"></app-asset-picker>
+          </div>
+          <div class="field"><label>Word</label>
+            <app-dict-picker [value]="item.word" (valueChange)="updateArrayItem('items',i,{...item,word:$event})"></app-dict-picker>
+          </div>
+          <button class="btn-icon" (click)="removeFromArray('items',i)">🗑</button>
+        </div>
+        <button class="btn-secondary" (click)="addToArray('items',{imagePath:'',word:''})">+ Add Item</button>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- ── CompleteTheSentenceActivity ─────────────────────────────────────────────── -->
+  <ng-container *ngIf="activity.type===ActivityType.CompleteSentence">
+    <p class="section-title">Complete The Sentence Config</p>
+    <div class="field"><label>Activity</label>
+      <select [value]="cfg['activity']" (change)="updateConfig('activity',$any($event.target).value)">
+        <option value="complete_sentence">complete_sentence</option>
+        <option value="complete_word">complete_word</option>
+      </select>
+    </div>
+    <div class="field"><label>Activity Type</label>
+      <select [value]="cfg['activityType']" (change)="updateConfig('activityType',$any($event.target).value)">
+        <option value="RTL">RTL</option><option value="LTR">LTR</option>
+      </select>
+    </div>
+    <div class="field"><label>Image</label>
+      <app-asset-picker type="image" [value]="cfg['image']||''" (valueChange)="updateConfig('image',$event)"></app-asset-picker>
+    </div>
+    <div class="field"><label>Complete Word/Sentence ID</label>
+      <app-dict-picker [value]="cfg['completeWordOrSentenceId']||''" (valueChange)="updateConfig('completeWordOrSentenceId',$event)"></app-dict-picker>
+    </div>
+    <div class="field"><label>Bottom Word (for complete_word)</label>
+      <app-dict-picker [value]="cfg['bottomWord']||''" (valueChange)="updateConfig('bottomWord',$event)"></app-dict-picker>
+    </div>
+    <div class="field field--row"><label>Play Instruction Sound</label>
+      <input type="checkbox" [checked]="cfg['playInstructionSound']!==false" (change)="updateConfig('playInstructionSound',$any($event.target).checked)">
+    </div>
+    <div class="field"><label>Words</label>
+      <div class="array-list">
+        <div *ngFor="let w of cfg['words']||[]; let i=index" class="array-row">
+          <app-dict-picker [value]="w" (valueChange)="updateArrayItem('words',i,$event)"></app-dict-picker>
+          <button class="btn-icon" (click)="removeFromArray('words',i)">🗑</button>
+        </div>
+        <button class="btn-secondary" (click)="addToArray('words','')">+ Add Word</button>
+      </div>
+    </div>
+    <div class="field"><label>Bottom Letters</label>
+      <div class="array-list">
+        <div *ngFor="let w of cfg['bottomLetters']||[]; let i=index" class="array-row">
+          <app-dict-picker [value]="w" (valueChange)="updateArrayItem('bottomLetters',i,$event)"></app-dict-picker>
+          <button class="btn-icon" (click)="removeFromArray('bottomLetters',i)">🗑</button>
+        </div>
+        <button class="btn-secondary" (click)="addToArray('bottomLetters','')">+ Add</button>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- ── ListenAndCompleteTheWordActivity ───────────────────────────────────────── -->
+  <ng-container *ngIf="activity.type===ActivityType.ListenCompleteWord">
+    <p class="section-title">Listen And Complete The Word Config</p>
+    <div class="field"><label>Text Direction</label>
+      <select [value]="cfg['textDirection']" (change)="updateConfig('textDirection',$any($event.target).value)">
+        <option value="RTL">RTL</option><option value="LTR">LTR</option>
+      </select>
+    </div>
+    <div class="card"><p class="card__title">Instruction</p>
+      <div class="field"><label>Text (dict ID)</label>
+        <app-dict-picker [value]="cfg['instruction']?.text||''" (valueChange)="updateConfigNested(['instruction','text'],$event)"></app-dict-picker>
+      </div>
+      <div class="field"><label>Audio Path</label>
+        <app-dict-picker [value]="cfg['instruction']?.audioPath||''" (valueChange)="updateConfigNested(['instruction','audioPath'],$event)"></app-dict-picker>
+      </div>
+    </div>
+    <div class="card"><p class="card__title">Word</p>
+      <div class="field"><label>Text (dict ID)</label>
+        <app-dict-picker [value]="cfg['word']?.text||''" (valueChange)="updateConfigNested(['word','text'],$event)"></app-dict-picker>
+      </div>
+      <div class="field"><label>Audio Path</label>
+        <app-dict-picker [value]="cfg['word']?.audioPath||''" (valueChange)="updateConfigNested(['word','audioPath'],$event)"></app-dict-picker>
+      </div>
+    </div>
+    <div class="field"><label>Letter Options</label>
+      <div class="array-list">
+        <div *ngFor="let o of cfg['letterOptions']?.options||[]; let i=index" class="array-row">
+          <app-dict-picker [value]="o.text" (valueChange)="updateArrayItem('letterOptions.options',i,{...o,text:$event})"></app-dict-picker>
+          <app-dict-picker [value]="o.audio" (valueChange)="updateArrayItem('letterOptions.options',i,{...o,audio:$event})"></app-dict-picker>
+          <button class="btn-icon" (click)="removeFromArray('letterOptions.options',i)">🗑</button>
+        </div>
+        <button class="btn-secondary" (click)="addToArray('letterOptions.options',{text:'',audio:''})">+ Add Option</button>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- ── SpotTheLetterInTheSentenceActivity ──────────────────────────────────── -->
+  <ng-container *ngIf="activity.type===ActivityType.SpotLetter">
+    <p class="section-title">Spot The Letter Config</p>
+    <div class="field"><label>Expected Letter</label>
+      <app-dict-picker [value]="cfg['expectedLetter']" (valueChange)="updateConfig('expectedLetter',$event)"></app-dict-picker>
+    </div>
+    <div class="field"><label>Sentence Sound</label>
+      <app-dict-picker [value]="cfg['sentenceSound']||''" (valueChange)="updateConfig('sentenceSound',$event)"></app-dict-picker>
+    </div>
+    <div class="field"><label>Image Path</label>
+      <app-asset-picker type="image" [value]="cfg['imagePath']||''" (valueChange)="updateConfig('imagePath',$event)"></app-asset-picker>
+    </div>
+    <div class="field"><label>Activity Type</label>
+      <select [value]="cfg['activityType']" (change)="updateConfig('activityType',$any($event.target).value)">
+        <option value="RTL">RTL</option><option value="LTR">LTR</option>
+      </select>
+    </div>
+    <div class="field field--row"><label>Play Instruction Sound</label>
+      <input type="checkbox" [checked]="cfg['playInstructionSound']!==false" (change)="updateConfig('playInstructionSound',$any($event.target).checked)">
+    </div>
+    <div class="field"><label>Words</label>
+      <div class="array-list">
+        <div *ngFor="let w of cfg['words']||[]; let i=index" class="array-row">
+          <app-dict-picker [value]="w" (valueChange)="updateArrayItem('words',i,$event)"></app-dict-picker>
+          <button class="btn-icon" (click)="removeFromArray('words',i)">🗑</button>
+        </div>
+        <button class="btn-secondary" (click)="addToArray('words','')">+ Add Word</button>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- ── WordJoinActivity ─────────────────────────────────────────────────────────────────── -->
+  <ng-container *ngIf="activity.type===ActivityType.WordJoin">
+    <p class="section-title">Word Join Config</p>
+    <div class="field"><label>Activity Type</label>
+      <select [value]="cfg['activityType']" (change)="updateConfig('activityType',$any($event.target).value)">
+        <option value="rtl">rtl</option><option value="ltr">ltr</option>
+      </select>
+    </div>
+    <div class="field"><label>Words</label>
+      <div class="array-list">
+        <div *ngFor="let w of cfg['words']||[]; let i=index" class="array-row">
+          <app-dict-picker [value]="w" (valueChange)="updateArrayItem('words',i,$event)"></app-dict-picker>
+          <button class="btn-icon" (click)="removeFromArray('words',i)">🗑</button>
+        </div>
+        <button class="btn-secondary" (click)="addToArray('words','')">+ Add Word</button>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- ── CatchTheObjectActivity ────────────────────────────────────────────────────────── -->
+  <ng-container *ngIf="activity.type===ActivityType.CatchObject">
+    <p class="section-title">Catch The Object Config</p>
+    <div class="field"><label>Start Sound</label>
+      <app-asset-picker type="audio" [value]="cfg['sprites']?.startSound||''" (valueChange)="updateConfigNested(['sprites','startSound'],$event)"></app-asset-picker>
+    </div>
+    <div class="card"><p class="card__title">Basket Sprites</p>
+      <div class="array-list">
+        <div *ngFor="let s of cfg['sprites']?.basket||[]; let i=index" class="array-row">
+          <app-asset-picker type="image" [value]="s" (valueChange)="updateArrayItem('sprites.basket',i,$event)"></app-asset-picker>
+          <button class="btn-icon" (click)="removeFromArray('sprites.basket',i)">🗑</button>
+        </div>
+        <button class="btn-secondary" (click)="addToArray('sprites.basket','')">+ Add</button>
+      </div>
+    </div>
+    <div class="card"><p class="card__title">Correct Falling Objects</p>
+      <div class="array-list">
+        <div *ngFor="let s of cfg['sprites']?.fallingObjects?.correct||[]; let i=index" class="array-row">
+          <app-asset-picker type="image" [value]="s" (valueChange)="updateArrayItem('sprites.fallingObjects.correct',i,$event)"></app-asset-picker>
+          <button class="btn-icon" (click)="removeFromArray('sprites.fallingObjects.correct',i)">🗑</button>
+        </div>
+        <button class="btn-secondary" (click)="addToArray('sprites.fallingObjects.correct','')">+ Add</button>
+      </div>
+    </div>
+  </ng-container>
+
+</div>

@@ -1,0 +1,29 @@
+<div class="val-panel">
+  <div class="val-panel__header">
+    <span class="section-title">Validation Results</span>
+    <div class="val-panel__counts">
+      <span class="badge error">{{errors}} error{{errors !== 1 ? 's' : ''}}</span>
+      <span class="badge warning">{{warnings}} warning{{warnings !== 1 ? 's' : ''}}</span>
+    </div>
+  </div>
+
+  <div class="val-panel__filters">
+    <button [class.active]="filter==='all'" (click)="filter='all'">All ({{validation.issues().length}})</button>
+    <button [class.active]="filter==='error'" (click)="filter='error'">Errors ({{errors}})</button>
+    <button [class.active]="filter==='warning'" (click)="filter='warning'">Warnings ({{warnings}})</button>
+  </div>
+
+  <div class="val-panel__empty" *ngIf="!filtered.length">
+    <span>✅ No issues found</span>
+  </div>
+
+  <div class="val-panel__list">
+    <div *ngFor="let issue of filtered" class="issue" [class]="'issue--' + issue.severity">
+      <span class="issue__icon">{{issue.severity === 'error' ? '✖' : issue.severity === 'warning' ? '⚠' : 'ℹ'}}</span>
+      <div class="issue__body">
+        <span class="issue__message">{{issue.message}}</span>
+        <span class="issue__path">{{issue.path}}</span>
+      </div>
+    </div>
+  </div>
+</div>
